@@ -5,309 +5,175 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Countopia | كونتوبيا</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Tahoma,sans-serif;background:#f4f7fb;color:#17233b}
-header{background:#0b3d91;color:#fff;padding:22px;text-align:center}header h1{margin:0;font-size:34px}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#fff;padding:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
-button{border:0;background:#0b3d91;color:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:bold}
-button.secondary{background:#e8eef8;color:#0b3d91}button.green{background:#12805c}button.red{background:#c0392b}
-main{max-width:1150px;margin:auto;padding:18px}.page{display:none}.page.active{display:block}
-.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #0001}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.unit{border:1px solid #dbe4f0;border-radius:12px;padding:14px;background:#fbfdff}
-table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #dbe4f0;padding:8px;text-align:center}
-th{background:#e8eef8}input,select{width:100%;padding:8px;border:1px solid #b9c7dd;border-radius:8px}
-input[readonly]{background:#eef3fa;font-weight:bold;color:#0b3d91}
-.result{font-size:20px;font-weight:bold;color:#0b3d91}.ok{color:#12805c;font-weight:bold}.bad{color:#c0392b;font-weight:bold}
-.notice{background:#fff7e6;border:1px solid #f2c94c;padding:12px;border-radius:12px}
-.small{font-size:13px;color:#5b6b82}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-@media print{nav,.toolbar,header button{display:none}body{background:#fff}.card{box-shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:linear-gradient(180deg,#eef6ff,#f8fbff);color:#17233b}
+header{background:linear-gradient(135deg,#073b8f,#0b63ce,#00a6a6);color:#fff;padding:34px 20px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 8px 24px #0002}
+header h1{margin:0;font-size:38px;letter-spacing:.5px}
+header p{font-size:18px;line-height:1.8;max-width:760px;margin:12px auto}
+.badge{display:inline-block;background:#ffd43b;color:#17233b;padding:7px 14px;border-radius:999px;font-weight:bold}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#ffffffee;padding:12px;position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #0002;backdrop-filter:blur(8px)}
+button{border:0;background:linear-gradient(135deg,#0b63ce,#00a6a6);color:#fff;padding:11px 15px;border-radius:12px;cursor:pointer;font-weight:bold;box-shadow:0 4px 10px #0b63ce33;transition:.2s}
+button:hover{transform:translateY(-2px)}
+button.lang{background:#ffd43b;color:#17233b}
+main{max-width:1150px;margin:auto;padding:20px}
+.page{display:none;animation:fade .35s ease}.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 8px 24px #0b3d9114;border:1px solid #e3edf9}
+.hero{text-align:center;background:linear-gradient(135deg,#ffffff,#eaf5ff)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.unit{border-radius:20px;padding:20px;background:linear-gradient(180deg,#ffffff,#f2f8ff);border:1px solid #dbe9fb;box-shadow:0 6px 16px #0001;transition:.2s}
+.unit:hover{transform:translateY(-4px)}
+.icon{font-size:36px}.unit h3{color:#0b3d91}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.stat{background:#0b3d91;color:#fff;border-radius:16px;padding:16px;text-align:center}.stat b{font-size:26px;display:block}
+table{width:100%;border-collapse:collapse;margin-top:12px}td{border:1px solid #dbe4f0;padding:10px}
+input{width:100%;padding:10px;border:1px solid #b9c7dd;border-radius:10px;font-size:16px}
+input[readonly]{background:#eef6ff;font-weight:bold;color:#0b3d91}
+.notice{background:#fff7e6;border:1px solid #f2c94c;padding:14px;border-radius:14px;line-height:1.8}
+.quiz{background:#eef6ff;border-radius:16px;padding:18px}
 </style>
+<script>
+var lang='ar';
+function showPage(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  var el=document.getElementById(id);
+  if(el){el.classList.add('active')}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleLang(){
+  lang = lang==='ar' ? 'en' : 'ar';
+  document.documentElement.lang=lang;
+  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-ar]').forEach(function(el){
+    el.textContent = lang==='ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+  });
+  renderUnits();
+}
+</script>
 </head>
 <body>
 <header>
+<div class="badge" data-ar="تعلم المحاسبة بطريقة ممتعة" data-en="Learn accounting in a fun way">تعلم المحاسبة بطريقة ممتعة</div>
 <h1>Countopia | كونتوبيا</h1>
-<p id="subtitle">منصة محاسبة تفاعلية لطلاب الثانوي التجاري: أولى، ثانية، ثالثة</p>
-<button class="secondary" onclick="toggleLang()">English / عربي</button>
+<p data-ar="منصة محاسبة تفاعلية لطلاب الثانوي التجاري، فيها شرح مبسط وتدريبات وحاسبات ذكية تساعدك تفهم وتطبق بسرعة." data-en="An interactive accounting platform for Commercial Secondary students, with simple lessons, practice questions, and smart calculators that help you learn and apply quickly.">منصة محاسبة تفاعلية لطلاب الثانوي التجاري، فيها شرح مبسط وتدريبات وحاسبات ذكية تساعدك تفهم وتطبق بسرعة.</p>
+<button class="lang" onclick="toggleLang()">English / عربي</button>
 </header>
 
 <nav>
-<button onclick="showPage('home')">الرئيسية</button>
-<button onclick="showPage('g1')">أولى تجاري</button>
-<button onclick="showPage('g2')">ثانية تجاري</button>
-<button onclick="showPage('g3')">ثالثة تجاري</button>
-<button onclick="showPage('lab')">معمل الشيتات</button>
-<button onclick="showPage('academy')">Countopia Academy</button>
-<button onclick="showPage('formulas')">مكتبة المعادلات</button>
-<button onclick="showPage('practice')">بنك التدريب</button>
+<button onclick="showPage('home')" data-ar="الرئيسية" data-en="Home">الرئيسية</button>
+<button onclick="showPage('g1')" data-ar="أولى تجاري" data-en="Grade 1">أولى تجاري</button>
+<button onclick="showPage('g2')" data-ar="ثانية تجاري" data-en="Grade 2">ثانية تجاري</button>
+<button onclick="showPage('g3')" data-ar="ثالثة تجاري" data-en="Grade 3">ثالثة تجاري</button>
+<button onclick="showPage('lab')" data-ar="معمل الشيتات" data-en="Sheet Lab">معمل الشيتات</button>
+<button onclick="showPage('formulas')" data-ar="المعادلات" data-en="Formulas">المعادلات</button>
+<button onclick="showPage('practice')" data-ar="التدريب" data-en="Practice">التدريب</button>
 </nav>
 
 <main>
 <section id="home" class="page active">
-<div class="card">
-<h2>ابدأ هنا</h2>
-<p>اختر الصف الدراسي أو ادخل معمل الشيتات وابدأ التطبيق مباشرة. المستخدم يدخل الأرقام فقط، وCountopia يحسب النتائج تلقائيًا.</p>
+<div class="card hero">
+<h2 data-ar="ابدأ رحلتك في المحاسبة" data-en="Start your accounting journey">ابدأ رحلتك في المحاسبة</h2>
+<p data-ar="اختر الصف الدراسي، اقرأ الشرح، جرّب الحسابات بنفسك، واختبر مستواك في بنك التدريب." data-en="Choose your grade, read the lesson, try the calculations yourself, and test your level in the practice bank.">اختر الصف الدراسي، اقرأ الشرح، جرّب الحسابات بنفسك، واختبر مستواك في بنك التدريب.</p>
+<div class="stats">
+<div class="stat"><b>3</b><span data-ar="صفوف دراسية" data-en="Grades">صفوف دراسية</span></div>
+<div class="stat"><b>15</b><span data-ar="درسًا تفاعليًا" data-en="Interactive lessons">درسًا تفاعليًا</span></div>
+<div class="stat"><b>1</b><span data-ar="معمل حسابات" data-en="Calculator lab">معمل حسابات</span></div>
+</div>
+</div>
 <div class="grid">
-<div class="unit"><h3>الصف الأول التجاري</h3><p>مبادئ المحاسبة، المستندات، اليومية، الأستاذ، نتيجة الأعمال، Excel.</p><button onclick="showPage('g1')">فتح الصف الأول</button></div>
-<div class="unit"><h3>الصف الثاني التجاري</h3><p>التسويات، نتيجة الأعمال، الرواتب، البنوك، المحاسبة الحكومية، Access.</p><button onclick="showPage('g2')">فتح الصف الثاني</button></div>
-<div class="unit"><h3>الصف الثالث التجاري</h3><p>التكاليف، التسجيل الإلكتروني، الضرائب، الرواتب الإلكترونية، الأمن السيبراني.</p><button onclick="showPage('g3')">فتح الصف الثالث</button></div>
+<div class="unit"><div class="icon">📘</div><h3 data-ar="الصف الأول التجاري" data-en="Grade 1">الصف الأول التجاري</h3><p data-ar="مبادئ المحاسبة، المستندات، اليومية، الأستاذ، ونتيجة الأعمال." data-en="Accounting principles, documents, journal, ledger, and business results.">مبادئ المحاسبة، المستندات، اليومية، الأستاذ، ونتيجة الأعمال.</p><button onclick="showPage('g1')" data-ar="افتح الصف الأول" data-en="Open Grade 1">افتح الصف الأول</button></div>
+<div class="unit"><div class="icon">📊</div><h3 data-ar="الصف الثاني التجاري" data-en="Grade 2">الصف الثاني التجاري</h3><p data-ar="التسويات، القوائم المالية، الرواتب، البنوك، والمحاسبة الحكومية." data-en="Adjustments, financial statements, payroll, banks, and government accounting.">التسويات، القوائم المالية، الرواتب، البنوك، والمحاسبة الحكومية.</p><button onclick="showPage('g2')" data-ar="افتح الصف الثاني" data-en="Open Grade 2">افتح الصف الثاني</button></div>
+<div class="unit"><div class="icon">🚀</div><h3 data-ar="الصف الثالث التجاري" data-en="Grade 3">الصف الثالث التجاري</h3><p data-ar="التكاليف، التسجيل الإلكتروني، الضرائب، الرواتب الإلكترونية، والأمن السيبراني." data-en="Costs, electronic recording, taxes, electronic payroll, and cybersecurity.">التكاليف، التسجيل الإلكتروني، الضرائب، الرواتب الإلكترونية، والأمن السيبراني.</p><button onclick="showPage('g3')" data-ar="افتح الصف الثالث" data-en="Open Grade 3">افتح الصف الثالث</button></div>
 </div>
-</div>
-<div class="notice">تنبيه: محاور الدروس التفصيلية تحتاج مراجعة مع كتاب المدرسة وخطة المدرسة قبل اعتمادها كمنهج رسمي كامل. الحاسبة الضريبية تعليمية فقط، ولا تعتمد قانونيًا دون تحديث ومراجعة مختص.</div>
+<div class="notice" data-ar="تنبيه: راجع محاور الدروس مع كتاب المدرسة وخطة المدرسة قبل اعتمادها كمنهج رسمي كامل." data-en="Note: Review lesson topics with your school book and school plan before using them as a complete official curriculum.">تنبيه: راجع محاور الدروس مع كتاب المدرسة وخطة المدرسة قبل اعتمادها كمنهج رسمي كامل.</div>
 </section>
 
-<section id="g1" class="page"><div class="card"><h2>الصف الأول | المنهج والتطبيق</h2><div class="grid" id="units1"></div></div></section>
-<section id="g2" class="page"><div class="card"><h2>الصف الثاني | المنهج والتطبيق</h2><div class="grid" id="units2"></div></div></section>
-<section id="g3" class="page"><div class="card"><h2>الصف الثالث | المنهج والتطبيق</h2><div class="grid" id="units3"></div></div></section>
+<section id="g1" class="page"><div class="card"><h2 data-ar="الصف الأول | الدروس والتطبيق" data-en="Grade 1 | Lessons and practice">الصف الأول | الدروس والتطبيق</h2><div class="grid" id="units1"></div></div></section>
+<section id="g2" class="page"><div class="card"><h2 data-ar="الصف الثاني | الدروس والتطبيق" data-en="Grade 2 | Lessons and practice">الصف الثاني | الدروس والتطبيق</h2><div class="grid" id="units2"></div></div></section>
+<section id="g3" class="page"><div class="card"><h2 data-ar="الصف الثالث | الدروس والتطبيق" data-en="Grade 3 | Lessons and practice">الصف الثالث | الدروس والتطبيق</h2><div class="grid" id="units3"></div></div></section>
 
 <section id="lab" class="page">
 <div class="card">
-<h2>معمل الشيتات المحاسبية التفاعلية</h2>
-<p class="small">خلايا الإدخال بيضاء، وخلايا النتائج مقفولة ولا يمكن تعديلها. أي تغيير في رقم يحدث النتيجة فورًا.</p>
-<div class="toolbar">
-<select id="toolSelect" onchange="showTool()" style="max-width:320px">
-<option value="journal">دفتر اليومية</option><option value="ledger">دفتر الأستاذ</option><option value="trial">ميزان المراجعة</option>
-<option value="income">قائمة الدخل</option><option value="balance">المركز المالي</option>
-<option value="cost">قائمة التكاليف</option><option value="payroll">كشف الرواتب</option>
-<option value="inventory">حركة المخزون</option><option value="depreciation">جدول الإهلاك</option>
-<option value="bank">تسوية البنك</option><option value="tax">حاسبة ضريبية تعليمية</option>
-</select>
-<button class="green" onclick="exportExcel()">تصدير Excel</button>
-<button onclick="window.print()">تصدير PDF / طباعة</button>
-<button class="red" onclick="clearInputs()">مسح المدخلات</button>
-</div>
-
-<div class="tool" id="tool-journal">
-<h3>دفتر اليومية</h3>
-<table id="journalTable"><thead><tr><th>التاريخ</th><th>رقم القيد</th><th>الحساب</th><th>البيان</th><th>مدين</th><th>دائن</th></tr></thead><tbody></tbody></table>
-<button onclick="addJournalRow()">إضافة صف</button>
-<p>إجمالي المدين: <span class="result" id="journalDebit">0</span> | إجمالي الدائن: <span class="result" id="journalCredit">0</span> | الفرق: <span class="result" id="journalDiff">0</span></p>
-<p id="journalStatus"></p>
-</div>
-
-<div class="tool" id="tool-ledger" hidden>
-<h3>دفتر الأستاذ</h3>
-<table id="ledgerTable"><thead><tr><th>كود الحساب</th><th>التاريخ</th><th>رقم القيد</th><th>مدين</th><th>دائن</th></tr></thead><tbody></tbody></table>
-<button onclick="addLedgerRow()">إضافة حركة</button>
-<p>إجمالي المدين: <span class="result" id="ledgerDebit">0</span> | إجمالي الدائن: <span class="result" id="ledgerCredit">0</span> | الرصيد: <span class="result" id="ledgerBalance">0</span></p>
-<p class="small">اتجاه الرصيد يعتمد على طبيعة الحساب، ويحتاج مراجعة حسب الحساب المختار.</p>
-</div>
-
-<div class="tool" id="tool-trial" hidden>
-<h3>ميزان المراجعة</h3>
-<table id="trialTable"><thead><tr><th>اسم الحساب</th><th>رصيد مدين</th><th>رصيد دائن</th></tr></thead><tbody></tbody></table>
-<button onclick="addTrialRow()">إضافة حساب</button>
-<p>إجمالي المدين: <span class="result" id="trialDebit">0</span> | إجمالي الدائن: <span class="result" id="trialCredit">0</span> | الفرق: <span class="result" id="trialDiff">0</span></p>
-<p id="trialStatus"></p>
-</div>
-
-<div class="tool" id="tool-income" hidden>
-<h3>قائمة الدخل</h3>
+<h2 data-ar="معمل الشيتات المحاسبية" data-en="Accounting Sheet Lab">معمل الشيتات المحاسبية</h2>
+<p data-ar="ادخل الأرقام فقط، وCountopia هيحسب النتائج تلقائيًا." data-en="Enter the numbers only, and Countopia will calculate the results automatically.">ادخل الأرقام فقط، وCountopia هيحسب النتائج تلقائيًا.</p>
 <table>
-<tr><td>المبيعات</td><td><input type="number" class="calc" id="sales" value="0"></td></tr>
-<tr><td>مردودات ومسموحات المبيعات</td><td><input type="number" class="calc" id="returns" value="0"></td></tr>
-<tr><td>صافي المبيعات</td><td><input readonly id="netSales"></td></tr>
-<tr><td>تكلفة البضاعة المباعة</td><td><input type="number" class="calc" id="cogs" value="0"></td></tr>
-<tr><td>مجمل الربح</td><td><input readonly id="grossProfit"></td></tr>
-<tr><td>إيرادات أخرى</td><td><input type="number" class="calc" id="otherIncome" value="0"></td></tr>
-<tr><td>المصروفات</td><td><input type="number" class="calc" id="expenses" value="0"></td></tr>
-<tr><td>صافي الربح / الخسارة</td><td><input readonly id="netProfit"></td></tr>
+<tr><td data-ar="المبيعات" data-en="Sales">المبيعات</td><td><input type="number" id="sales" value="0" oninput="calc()"></td></tr>
+<tr><td data-ar="مردودات المبيعات" data-en="Sales returns">مردودات المبيعات</td><td><input type="number" id="returns" value="0" oninput="calc()"></td></tr>
+<tr><td data-ar="صافي المبيعات" data-en="Net sales">صافي المبيعات</td><td><input readonly id="netSales"></td></tr>
+<tr><td data-ar="تكلفة البضاعة المباعة" data-en="Cost of goods sold">تكلفة البضاعة المباعة</td><td><input type="number" id="cogs" value="0" oninput="calc()"></td></tr>
+<tr><td data-ar="مجمل الربح" data-en="Gross profit">مجمل الربح</td><td><input readonly id="grossProfit"></td></tr>
+<tr><td data-ar="المصروفات" data-en="Expenses">المصروفات</td><td><input type="number" id="expenses" value="0" oninput="calc()"></td></tr>
+<tr><td data-ar="صافي الربح / الخسارة" data-en="Net profit / loss">صافي الربح / الخسارة</td><td><input readonly id="netProfit"></td></tr>
 </table>
-</div>
-
-<div class="tool" id="tool-balance" hidden>
-<h3>قائمة المركز المالي</h3>
-<table>
-<tr><td>إجمالي الأصول</td><td><input type="number" class="calc" id="assets" value="0"></td></tr>
-<tr><td>إجمالي الالتزامات</td><td><input type="number" class="calc" id="liabilities" value="0"></td></tr>
-<tr><td>حقوق الملكية</td><td><input type="number" class="calc" id="equity" value="0"></td></tr>
-<tr><td>الفرق: الأصول - الالتزامات - حقوق الملكية</td><td><input readonly id="balanceDiff"></td></tr>
-</table><p id="balanceStatus"></p>
-</div>
-
-<div class="tool" id="tool-cost" hidden>
-<h3>قائمة التكاليف</h3>
-<table>
-<tr><td>مواد مباشرة</td><td><input type="number" class="calc" id="directMaterials" value="0"></td></tr>
-<tr><td>أجور مباشرة</td><td><input type="number" class="calc" id="directLabor" value="0"></td></tr>
-<tr><td>تكاليف صناعية غير مباشرة</td><td><input type="number" class="calc" id="overhead" value="0"></td></tr>
-<tr><td>إنتاج تحت التشغيل أول المدة</td><td><input type="number" class="calc" id="wipStart" value="0"></td></tr>
-<tr><td>إنتاج تحت التشغيل آخر المدة</td><td><input type="number" class="calc" id="wipEnd" value="0"></td></tr>
-<tr><td>إجمالي تكلفة الإنتاج</td><td><input readonly id="productionCost"></td></tr>
-<tr><td>عدد الوحدات المنتجة</td><td><input type="number" class="calc" id="units" value="1"></td></tr>
-<tr><td>تكلفة الوحدة</td><td><input readonly id="unitCost"></td></tr>
-</table>
-</div>
-
-<div class="tool" id="tool-payroll" hidden>
-<h3>كشف الرواتب</h3>
-<table id="payrollTable"><thead><tr><th>الموظف</th><th>الأجر الأساسي</th><th>البدلات</th><th>الإضافي</th><th>الاستقطاعات</th><th>صافي الأجر</th></tr></thead><tbody></tbody></table>
-<button onclick="addPayrollRow()">إضافة موظف</button>
-<p>إجمالي صافي الأجور: <span class="result" id="payrollTotal">0</span></p>
-<p class="small">لا يفترض الموقع أي نسب استقطاع قانونية؛ الاستقطاعات تدخل يدويًا حسب المنهج أو سياسة المنشأة.</p>
-</div>
-
-<div class="tool" id="tool-inventory" hidden>
-<h3>حركة المخزون</h3>
-<table>
-<tr><td>رصيد أول المدة</td><td><input type="number" class="calc" id="invOpen" value="0"></td></tr>
-<tr><td>الوارد</td><td><input type="number" class="calc" id="invIn" value="0"></td></tr>
-<tr><td>المنصرف</td><td><input type="number" class="calc" id="invOut" value="0"></td></tr>
-<tr><td>رصيد آخر المدة</td><td><input readonly id="invClose"></td></tr>
-<tr><td>سعر الوحدة</td><td><input type="number" class="calc" id="invPrice" value="0"></td></tr>
-<tr><td>قيمة رصيد آخر المدة</td><td><input readonly id="invValue"></td></tr>
-</table>
-<p class="small">طريقة تقييم المخزون مثل FIFO أو المتوسط المرجح تحتاج اختيار ومراجعة حسب سياسة المنشأة والمنهج.</p>
-</div>
-
-<div class="tool" id="tool-depreciation" hidden>
-<h3>جدول الإهلاك بالقسط الثابت</h3>
-<table>
-<tr><td>تكلفة الأصل</td><td><input type="number" class="calc" id="assetCost" value="0"></td></tr>
-<tr><td>القيمة التخريدية</td><td><input type="number" class="calc" id="residual" value="0"></td></tr>
-<tr><td>العمر الإنتاجي بالسنوات</td><td><input type="number" class="calc" id="life" value="1"></td></tr>
-<tr><td>الإهلاك السنوي</td><td><input readonly id="depreciationValue"></td></tr>
-</table>
-</div>
-
-<div class="tool" id="tool-bank" hidden>
-<h3>تسوية البنك</h3>
-<table>
-<tr><td>رصيد كشف البنك</td><td><input type="number" class="calc" id="bankBalance" value="0"></td></tr>
-<tr><td>إيداعات بالطريق</td><td><input type="number" class="calc" id="depositsTransit" value="0"></td></tr>
-<tr><td>شيكات معلقة</td><td><input type="number" class="calc" id="outstandingChecks" value="0"></td></tr>
-<tr><td>رسوم بنكية</td><td><input type="number" class="calc" id="bankFees" value="0"></td></tr>
-<tr><td>الرصيد المعدل</td><td><input readonly id="adjustedBank"></td></tr>
-<tr><td>رصيد الدفاتر للمقارنة</td><td><input type="number" class="calc" id="bookBalance" value="0"></td></tr>
-<tr><td>الفرق</td><td><input readonly id="bankDiff"></td></tr>
-</table><p id="bankStatus"></p>
-<p class="small">راجع اتجاه كل بند ومستنداته قبل اعتماد التسوية.</p>
-</div>
-
-<div class="tool" id="tool-tax" hidden>
-<h3>حاسبة ضريبية تعليمية</h3>
-<table>
-<tr><td>نوع الضريبة</td><td><input id="taxType" placeholder="اكتب نوع الضريبة"></td></tr>
-<tr><td>الوعاء الخاضع</td><td><input type="number" class="calc" id="taxBase" value="0"></td></tr>
-<tr><td>النسبة % (تدخل يدويًا)</td><td><input type="number" class="calc" id="taxRate" value="0"></td></tr>
-<tr><td>القيمة التقديرية</td><td><input readonly id="taxValue"></td></tr>
-</table>
-<div class="notice">هذه الحاسبة تعليمية فقط ولا تعتمد قانونيًا دون تحديث ومراجعة مختص.</div>
-</div>
 </div>
 </section>
 
-<section id="academy" class="page">
-<div class="card"><h2>Countopia Academy | أكاديمية Excel</h2><div class="grid" id="excelSkills"></div></div>
-<div class="card"><h2>أكاديمية المحاسبة</h2><div class="grid" id="accountingSkills"></div></div>
+<section id="formulas" class="page">
+<div class="card">
+<h2 data-ar="مكتبة المعادلات" data-en="Formula Library">مكتبة المعادلات</h2>
+<p data-ar="صافي المبيعات = المبيعات ناقص مردودات المبيعات" data-en="Net sales = Sales minus sales returns">صافي المبيعات = المبيعات ناقص مردودات المبيعات</p>
+<p data-ar="مجمل الربح = صافي المبيعات ناقص تكلفة البضاعة المباعة" data-en="Gross profit = Net sales minus cost of goods sold">مجمل الربح = صافي المبيعات ناقص تكلفة البضاعة المباعة</p>
+<p data-ar="صافي الربح = مجمل الربح ناقص المصروفات" data-en="Net profit = Gross profit minus expenses">صافي الربح = مجمل الربح ناقص المصروفات</p>
+</div>
 </section>
-
-<section id="formulas" class="page"><div class="card"><h2>مكتبة المعادلات</h2><div id="formulaList"></div></div></section>
 
 <section id="practice" class="page">
 <div class="card">
-<h2>بنك التدريب</h2>
-<div class="notice">ورقة بنك التدريب في ملف Excel كانت قالبًا فارغًا للأسئلة من Q-001 إلى Q-020 دون أسئلة أو إجابات مكتملة، لذلك تحتاج إضافة الأسئلة ومراجعتها قبل النشر. لم يتم اختراع أسئلة رسمية بدلًا منها.</div>
-<p>يمكن إضافة الأسئلة لاحقًا وربط كل سؤال بالصف والوحدة والدرس مع الإجابة الصحيحة وتفسيرها.</p>
+<h2 data-ar="بنك التدريب" data-en="Practice Bank">بنك التدريب</h2>
+<div class="quiz">
+<p data-ar="إذا كانت المبيعات 10000، والمردودات 500، وتكلفة البضاعة 6000، والمصروفات 1000، فما صافي الربح؟" data-en="If sales are 10000, returns are 500, cost of goods sold is 6000, and expenses are 1000, what is net profit?">إذا كانت المبيعات 10000، والمردودات 500، وتكلفة البضاعة 6000، والمصروفات 1000، فما صافي الربح؟</p>
+<button onclick="alert(lang==='ar' ? 'صافي الربح = 2500' : 'Net profit = 2500')" data-ar="إظهار الإجابة" data-en="Show answer">إظهار الإجابة</button>
+</div>
 </div>
 </section>
 </main>
 
 <script>
-const units={
+var lessons={
 units1:[
-["مبادئ الإدارة","مفهوم الإدارة، وظائفها، التخطيط والتنظيم والتوجيه والرقابة واتخاذ القرار."],
-["مبادئ الاقتصاد","الحاجات والموارد، العرض والطلب، السوق، النقود والبنوك."],
-["مبادئ القانون التجاري","التاجر، الأعمال التجارية، الالتزامات والعقود والمستندات التجارية."],
-["مبادئ الحاسب الآلي Word","إنشاء وتنسيق المستندات والجداول والحفظ والطباعة."],
-["مبادئ المحاسبة","الأصول والخصوم وحقوق الملكية والإيرادات والمصروفات والمعادلة المحاسبية."],
-["وحدة المستندات","الفاتورة والإيصال وسند القبض والصرف والشيك وأمر الشراء."],
-["حاسب آلي Excel","الخلايا والنطاقات والصيغ الأساسية والفرز والتصفية والطباعة."],
-["التسجيل في دفتر اليومية","تحليل العملية المالية وتحديد المدين والدائن والقيد البسيط والمركب."],
-["التسجيل في دفتر الأستاذ","ترحيل القيود واستخراج أرصدة الحسابات."],
-["تحديد نتيجة الأعمال","يحتاج مراجعة المحاور التفصيلية مع كتاب المدرسة."]
+["📘","مبادئ المحاسبة","Accounting principles","تعريف المحاسبة وأهدافها والمبادئ الأساسية.","Definition of accounting, its goals, and basic principles."],
+["🧾","المستندات","Documents","أنواع المستندات ودورة المستند المحاسبي.","Types of documents and the accounting document cycle."],
+["✍️","دفتر اليومية","Journal","تسجيل العمليات المالية في قيود يومية.","Recording financial transactions in journal entries."],
+["📒","دفتر الأستاذ","Ledger","ترحيل القيود وترصيد الحسابات.","Posting entries and balancing accounts."],
+["📈","نتيجة الأعمال","Business results","قائمة الدخل وقائمة المركز المالي.","Income statement and balance sheet."]
 ],
 units2:[
-["التسويات الجردية","المصروفات والإيرادات المقدمة والمستحقة والإهلاك والمخصصات."],
-["تحديد نتيجة الأعمال","ميزان المراجعة بعد التسويات وحساب المتاجرة والأرباح والخسائر والمركز المالي."],
-["حساب الرواتب والأجور","الأجر الأساسي والبدلات والحوافز والإضافي والاستقطاعات وصافي الأجر."],
-["التسجيل المحاسبي للرواتب","إثبات المصروف والمستحقات والاستقطاعات وسداد صافي الأجور."],
-["الحاسب الآلي Access","الجداول والحقول والعلاقات والاستعلامات والنماذج والتقارير."],
-["المحاسبة الحكومية","الموازنة والإيرادات والمصروفات والمستندات والسجلات وفق المنهج."],
-["اللوائح المالية وعمليات البنوك","الحسابات المصرفية والشيكات والتحويلات وكشف الحساب والتسوية البنكية."],
-["حاسب آلي Internet & IT","البريد الإلكتروني والبحث الآمن وإدارة الملفات وأمن الحسابات."],
-["التكنولوجيا المالية","الدفع الإلكتروني والمحافظ والتحويلات والأمان والخصوصية ومخاطر الاحتيال."]
+["🧮","التسويات الجردية","Adjustments","المصروفات والإيرادات المستحقة والمقدمة.","Accrued and prepaid expenses and revenues."],
+["📊","القوائم المالية","Financial statements","إعداد قائمة الدخل والمركز المالي.","Preparing income statement and balance sheet."],
+["💵","الرواتب","Payroll","حساب إجمالي الأجر والاستقطاعات وصافي الأجر.","Calculating gross pay, deductions, and net pay."],
+["🏦","البنوك","Banks","تسوية حساب البنك ومطابقة الرصيد.","Bank reconciliation and balance matching."],
+["🏛️","المحاسبة الحكومية","Government accounting","أساسيات المحاسبة في الجهات الحكومية.","Basics of accounting in government entities."]
 ],
 units3:[
-["محاسبة التكاليف","عناصر التكاليف وتكلفة الإنتاج وتكلفة الوحدة."],
-["التسجيل المحاسبي الإلكتروني","دليل الحسابات وإدخال القيود والترحيل وميزان المراجعة."],
-["الأمن السيبراني","كلمات المرور والتصيد وحماية الملفات والنسخ الاحتياطي والخصوصية."],
-["المحاسبة الضريبية","مفاهيم الضريبة والوعاء الضريبي والمستندات والإجراءات حسب التشريع."],
-["الطعون الضريبية","أسباب الاعتراض والمستندات والمواعيد والإجراءات المقررة دراسيًا."],
-["تحديد نتيجة الأعمال إلكترونيًا","إدخال الأرصدة والتسويات وإعداد قائمة الدخل والمركز المالي."],
-["المعالجة الإلكترونية للأجور والرواتب","حساب المستحقات والاستقطاعات وصافي الأجر وقيود الرواتب."],
-["المحاسبة الحكومية","المستندات الحكومية والتسجيل والمتابعة والتقارير وفق المقرر."]
-]};
-
-const excelSkills=[
-["التعامل مع الخلايا والنطاقات","الخلية تقاطع صف وعمود، والنطاق مجموعة خلايا."],
-["تنسيق الأرقام والتواريخ","اختيار تنسيق العملة والتاريخ والنسبة."],
-["SUM","جمع نطاق من القيم."],
-["AVERAGE وMIN وMAX","حساب المتوسط وأقل وأكبر قيمة."],
-["IF وIFERROR","إظهار نتيجة حسب شرط ومعالجة أخطاء الصيغ."],
-["SUMIF وSUMIFS","جمع القيم وفق شرط أو أكثر."],
-["COUNTIF","عد الخلايا التي تحقق شرطًا."],
-["الفرز والتصفية","ترتيب البيانات وإظهار سجلات محددة."],
-["Data Validation","تحديد القيم المسموح إدخالها."],
-["Conditional Formatting","تلوين القيم التي تحقق شرطًا."],
-["XLOOKUP أو VLOOKUP","استرجاع بيانات من جدول مرجعي."],
-["PivotTable","تلخيص البيانات حسب العميل أو الشهر أو الحساب."],
-["المخططات البيانية","تحويل الأرقام إلى رسم واضح."],
-["حماية الخلايا","قفل خلايا المعادلات وترك خلايا الإدخال مفتوحة."],
-["تنظيف البيانات","إزالة المسافات والتكرار وتوحيد الصيغ."]
-];
-
-const accountingSkills=[
-["قراءة المستندات","التحقق من التاريخ والرقم والطرف والوصف والمبلغ والاعتماد."],
-["تصنيف الحسابات","تحديد هل الحساب أصل أو التزام أو حقوق ملكية أو إيراد أو مصروف."],
-["تحليل العملية المالية","تحديد الحسابات المتأثرة والزيادة والنقص وتطبيق المدين والدائن."],
-["تسجيل اليومية","التاريخ ورقم القيد والحساب والبيان والمدين والدائن."],
-["الترحيل للأستاذ","نقل كل طرف إلى حسابه ثم حساب الرصيد."],
-["ميزان المراجعة","جمع أرصدة المدين والدائن ومقارنة الفرق."],
-["التسويات الجردية","حساب التسوية وتسجيل القيد وتحديث الرصيد."],
-["إعداد قائمة الدخل","صافي المبيعات وتكلفة المبيعات ومجمل الربح والمصروفات وصافي النتيجة."],
-["إعداد المركز المالي","الأصول = الالتزامات + حقوق الملكية."],
-["إعداد قائمة التكاليف","مواد مباشرة + أجور مباشرة + تكاليف صناعية غير مباشرة مع تسويات WIP."],
-["مطابقة البنك","مقارنة العمليات وتحديد الشيكات المعلقة والإيداعات بالطريق والرسوم."],
-["حفظ الملفات والسرية","تسمية الملفات وصلاحيات الوصول والنسخ الاحتياطي وعدم مشاركة كلمات المرور."]
-];
-
-const formulas=[
-["SUM","جمع المبالغ","Adds values"],["AVERAGE","حساب المتوسط","Calculates average"],["MIN / MAX","أقل وأكبر قيمة","Minimum and maximum"],
-["IF","إظهار نتيجة حسب شرط","Returns a result based on a condition"],["IFERROR","معالجة الخطأ مثل القسمة على صفر","Handles formula errors"],
-["SUMIF","جمع القيم وفق شرط واحد","Sum based on one criterion"],["SUMIFS","جمع القيم وفق أكثر من شرط","Sum based on multiple criteria"],
-["COUNTIF","عد القيم المطابقة لشرط","Counts matching cells"],["XLOOKUP","البحث عن اسم الحساب باستخدام الكود","Looks up an account name by code"],
-["VLOOKUP","بحث رأسي في جدول","Vertical lookup"],["ROUND","تقريب الناتج إلى منزلتين","Rounds to two decimals"],
-["TRIM","إزالة المسافات الزائدة","Removes extra spaces"],["TODAY","إظهار تاريخ اليوم","Returns current date"],
-["صافي المبيعات","المبيعات ناقص مردودات ومسموحات المبيعات","Sales less returns and allowances"],
-["مجمل الربح","صافي المبيعات ناقص تكلفة البضاعة المباعة","Net sales less cost of goods sold"],
-["صافي الربح","مجمل الربح + إيرادات أخرى - مصروفات","Gross profit plus other income less expenses"],
-["المعادلة المحاسبية","يجب أن يساوي الفرق صفرًا","Difference should equal zero"],
-["تكلفة الوحدة","إجمالي التكلفة ÷ عدد الوحدات","Total cost divided by units"],
-["صافي الأجر","الأجر الأساسي + البدلات + الإضافي - الاستقطاعات","Basic pay plus additions less deductions"],
-["الإهلاك بالقسط الثابت","(التكلفة - القيمة التخريدية) ÷ العمر الإنتاجي","(Cost less residual value) divided by useful life"]
-];
-
-function renderUnits(id){document.getElementById(id).innerHTML=units[id].map(u=>`<div class="unit"><h3>${u[0]}</h3><p>${u[1]}</p><p class="small">حالة المراجعة: مراجعة مع كتاب المدرسة</p><button onclick="showPage('lab')">فتح التطبيق</button></div>`).join("")}
-function renderSkills(id,data){document.getElementById(id).innerHTML=data.map(s=>`<div class="unit"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}
-renderUnits("units1");renderUnits("units2");renderUnits("units3");
-renderSkills("excelSkills",excelSkills);renderSkills("accountingSkills",accountingSkills);
-document.getElementById("formulaList").innerHTML="<table><tr><th>الدالة / المعادلة</th><th>الشرح بالعربي</th><th>English explanation</th></tr>"+formulas.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td><td>${f[2]}</td></tr>`).join("")+"</table>";
-
-function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
-function showTool(){document.querySelectorAll(".tool").forEach(t=>t.hidden=true);document.getElementById("tool-"+document.getElementById("toolSelect").value).hidden=false}
-function toggleLang(){
-const ar=document.documentElement.lang==="ar";
-document.documentElement.lang=ar?"en":"ar";document.documentElement.dir=ar?"ltr":"rtl";
-document.getElementById("subtitle").textContent=ar?"Interactive accounting platform for Commercial Secondary students: Grades 1, 2 and 3":"منصة محاسبة تفاعلية لطلاب الثانوي التجاري: أولى، ثانية، ثالثة";
+["🏭","محاسبة التكاليف","Cost accounting","عناصر التكلفة وحساب تكلفة الوحدة.","Cost elements and unit cost calculation."],
+["💻","التسجيل الإلكتروني","Electronic recording","تسجيل العمليات باستخدام الأنظمة الإلكترونية.","Recording transactions using electronic systems."],
+["🧾","الضرائب","Taxes","مفاهيم ضريبية تعليمية مبسطة.","Simple educational tax concepts."],
+["💳","الرواتب الإلكترونية","Electronic payroll","إعداد كشوف الرواتب إلكترونيًا.","Preparing payroll sheets electronically."],
+["🔐","الأمن السيبراني","Cybersecurity","حماية البيانات المالية من المخاطر الرقمية.","Protecting financial data from digital risks."]
+]
+};
+function renderUnits(){
+  Object.keys(lessons).forEach(function(id){
+    var box=document.getElementById(id);
+    box.innerHTML='';
+    lessons[id].forEach(function(u){
+      var title=lang==='ar'?u[1]:u[2];
+      var desc=lang==='ar'?u[3]:u[4];
+      var btn=lang==='ar'?'تطبيق عملي':'Practice now';
+      box.innerHTML+='<div class="unit"><div class="icon">'+u[0]+'</div><h3>'+title+'</h3><p>'+desc+'</p><button onclick="showPage(\'lab\')">'+btn+'</button></div>';
+    });
+  });
 }
-function n(i
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+function calc(){
+  var net=n('sales')-n('returns');
+  var gross=net-n('cogs');
+  document.getElementById('netSales').value=net;
+  document.getElementById('grossProfit').value=gross;
+  document.getElementById('netProfit').value=gross-n('expenses');
+}
+renderUnits();
+calc();
+</script>
+</body>
+</html>
