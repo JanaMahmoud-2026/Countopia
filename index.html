@@ -357,4 +357,218 @@
         <tr><td><code>DATE</code></td><td>إنشاء تاريخ من سنة وشهر ويوم</td><td><code>=DATE(2026,12,6)</code></td></tr>
         <tr><td><code>YEAR</code></td><td>استخراج السنة من تاريخ</td><td><code>=YEAR(A1)</code></td></tr>
         <tr><td><code>MONTH</code></td><td>استخراج الشهر من تاريخ</td><td><code>=MONTH(A1)</code></td></tr>
-        <tr><
+                <tr><td><code>DAY</code></td><td>استخراج اليوم من تاريخ</td><td><code>=DAY(A1)</code></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="training">
+    <h2 class="section-title">التدريب</h2>
+    <div class="grid">
+      <div class="card quiz">
+        <h3>تدريب أولى تجاري</h3>
+        <p>عند شراء بضاعة نقدًا، الحساب المدين هو:</p>
+        <button onclick="answer(this,true)">المشتريات</button>
+        <button onclick="answer(this,false)">الصندوق</button>
+        <button onclick="answer(this,false)">المبيعات</button>
+        <div class="result"></div>
+      </div>
+      <div class="card quiz">
+        <h3>تدريب تانية تجاري</h3>
+        <p>صافي الربح يساوي:</p>
+        <button onclick="answer(this,false)">المبيعات - المشتريات</button>
+        <button onclick="answer(this,true)">مجمل الربح - المصروفات</button>
+        <button onclick="answer(this,false)">الأصول - المصروفات</button>
+        <div class="result"></div>
+      </div>
+      <div class="card quiz">
+        <h3>تدريب تالتة تجاري</h3>
+        <p>حساب المتاجرة يوضح:</p>
+        <button onclick="answer(this,true)">مجمل الربح أو مجمل الخسارة</button>
+        <button onclick="answer(this,false)">رصيد الصندوق فقط</button>
+        <button onclick="answer(this,false)">عدد العاملين</button>
+        <div class="result"></div>
+      </div>
+      <div class="card quiz">
+        <h3>تدريب معادلات Excel</h3>
+        <p>الدالة المستخدمة للبحث عن قيمة داخل جدول هي:</p>
+        <button onclick="answer(this,false)">SUM</button>
+        <button onclick="answer(this,true)">VLOOKUP</button>
+        <button onclick="answer(this,false)">ROUND</button>
+        <div class="result"></div>
+      </div>
+      <div class="card quiz">
+        <h3>تدريب IF</h3>
+        <p>الدالة <code>IF</code> تستخدم عندما نريد:</p>
+        <button onclick="answer(this,true)">تنفيذ نتيجة حسب شرط</button>
+        <button onclick="answer(this,false)">جمع الأرقام فقط</button>
+        <button onclick="answer(this,false)">حذف الصفوف</button>
+        <div class="result"></div>
+      </div>
+      <div class="card quiz">
+        <h3>تدريب SUMIF</h3>
+        <p>الدالة <code>SUMIF</code> تقوم بـ:</p>
+        <button onclick="answer(this,false)">عد كل الخلايا</button>
+        <button onclick="answer(this,true)">جمع القيم التي تحقق شرطًا</button>
+        <button onclick="answer(this,false)">تقريب الرقم</button>
+        <div class="result"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+function showSection(id, btn){
+  document.querySelectorAll('section').forEach(function(section){
+    section.classList.remove('active');
+  });
+
+  var target = document.getElementById(id);
+  if(target){
+    target.classList.add('active');
+  }
+
+  document.querySelectorAll('.nav button').forEach(function(button){
+    button.classList.remove('active');
+  });
+
+  if(btn){
+    btn.classList.add('active');
+  }
+
+  if(target){
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+
+function initNav(){
+  var sections = ['home','year1','year2','year3','lab','formulas','training'];
+  var buttons = document.querySelectorAll('.nav button');
+
+  buttons.forEach(function(btn, index){
+    btn.setAttribute('type','button');
+    btn.removeAttribute('onclick');
+    btn.addEventListener('click', function(){
+      showSection(sections[index], btn);
+    });
+  });
+}
+
+function val(id){
+  return parseFloat(document.getElementById(id).value) || 0;
+}
+
+function fmt(n){
+  return n.toLocaleString('ar-EG');
+}
+
+function changeSheet(){
+  var type = document.getElementById('sheetType').value;
+  document.querySelectorAll('.sheet-box').forEach(function(box){
+    box.classList.add('hidden');
+  });
+  document.getElementById('sheet-' + type).classList.remove('hidden');
+}
+
+function calcJournal(){
+  var d = val('jDebitAmount');
+  var c = val('jCreditAmount');
+  var dn = document.getElementById('jDebitName').value || 'الحساب المدين';
+  var cn = document.getElementById('jCreditName').value || 'الحساب الدائن';
+  document.getElementById('journalResult').innerHTML =
+    'من ح/ ' + dn + ' ' + fmt(d) + '<br>إلى ح/ ' + cn + ' ' + fmt(c) + '<br>' +
+    (d === c && d > 0 ? '<span class="good">القيد متوازن وصحيح.</span>' : '<span class="bad">القيد غير متوازن، راجعي المبالغ.</span>');
+}
+
+function calcTrial(){
+  var diff = val('trialDebit') - val('trialCredit');
+  document.getElementById('trialDiff').value = fmt(diff);
+  document.getElementById('trialResult').innerHTML =
+    diff === 0 ? '<span class="good">ميزان المراجعة متوازن.</span>' : '<span class="bad">يوجد فرق، راجعي الأرصدة المدينة والدائنة.</span>';
+}
+
+function calcIncome(){
+  var netSales = val('sales') - val('returns');
+  var gross = netSales - val('cogs');
+  var net = gross - val('expenses');
+  document.getElementById('netSales').value = fmt(netSales);
+  document.getElementById('grossProfit').value = fmt(gross);
+  document.getElementById('netProfit').value = fmt(net);
+}
+
+function calcBalance(){
+  var diff = val('assetsTotal') - (val('liabilitiesTotal') + val('equityTotal'));
+  document.getElementById('balanceDiff').value = fmt(diff);
+  document.getElementById('balanceResult').innerHTML =
+    diff === 0 ? '<span class="good">قائمة المركز المالي متوازنة.</span>' : '<span class="bad">القائمة غير متوازنة، راجعي الأصول والالتزامات وحقوق الملكية.</span>';
+}
+
+function calcCost(){
+  var total = val('costMaterials') + val('costLabor') + val('costOverhead');
+  var units = val('costUnits');
+  document.getElementById('totalCost').value = fmt(total);
+  document.getElementById('unitCost').value = units > 0 ? fmt(total / units) : 'اكتبي عدد الوحدات';
+}
+
+function calcGrade(){
+  var score = val('ifScore');
+  var grade = '';
+  if(score >= 90) grade = 'ممتاز';
+  else if(score >= 80) grade = 'جيد جدًا';
+  else if(score >= 70) grade = 'جيد';
+  else if(score >= 50) grade = 'مقبول';
+  else grade = 'راسب';
+
+  document.getElementById('gradeResult').innerHTML =
+    'المعادلة في Excel: <code>=IF(A1&gt;=50,"ناجح","راسب")</code><br>التقدير حسب الدرجة المدخلة: <strong>' + grade + '</strong>';
+}
+
+function lookupProduct(){
+  var code = val('lookupCode');
+  var products = {
+    101:{name:'دفتر', price:25},
+    102:{name:'قلم', price:10},
+    103:{name:'آلة حاسبة', price:350},
+    104:{name:'ملف', price:40}
+  };
+  var item = products[code];
+  document.getElementById('lookupResult').innerHTML = item ?
+    'المعادلة في Excel: <code>=VLOOKUP(A1,A:C,2,FALSE)</code><br>اسم المنتج: <strong>' + item.name + '</strong><br>السعر: <strong>' + fmt(item.price) + '</strong>' :
+    '<span class="bad">الكود غير موجود في الجدول.</span>';
+}
+
+function calcSumIfDemo(){
+  var type = document.getElementById('sumifType').value;
+  var data = [
+    {type:'مبيعات', amount:5000},
+    {type:'مصروفات', amount:1200},
+    {type:'مبيعات', amount:3000},
+    {type:'مشتريات', amount:4500},
+    {type:'مبيعات', amount:2000},
+    {type:'مصروفات', amount:800}
+  ];
+  var sum = 0;
+  var count = 0;
+  data.forEach(function(row){
+    if(row.type === type){
+      sum += row.amount;
+      count++;
+    }
+  });
+  document.getElementById('sumifResult').innerHTML =
+    'SUMIF: مجموع ' + type + ' = <strong>' + fmt(sum) + '</strong><br>' +
+    'COUNTIF: عدد مرات ' + type + ' = <strong>' + count + '</strong>';
+}
+
+function answer(btn, correct){
+  var box = btn.closest('.quiz').querySelector('.result');
+  box.innerHTML = correct ? '<span class="good">إجابة صحيحة، أحسنتِ.</span>' : '<span class="bad">إجابة غير صحيحة، حاولي مرة أخرى.</span>';
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  initNav();
+  changeSheet();
+});
+</script>
+</body>
+</html>
