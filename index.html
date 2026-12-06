@@ -3,177 +3,358 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Countopia | كونتوبيا</title>
+<title>Countopia | منصة المحاسبة</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Tahoma,sans-serif;background:linear-gradient(180deg,#eef6ff,#f8fbff);color:#17233b}
-header{background:linear-gradient(135deg,#073b8f,#0b63ce,#00a6a6);color:#fff;padding:34px 20px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 8px 24px #0002}
-header h1{margin:0;font-size:38px;letter-spacing:.5px}
-header p{font-size:18px;line-height:1.8;max-width:760px;margin:12px auto}
-.badge{display:inline-block;background:#ffd43b;color:#17233b;padding:7px 14px;border-radius:999px;font-weight:bold}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#ffffffee;padding:12px;position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #0002;backdrop-filter:blur(8px)}
-button{border:0;background:linear-gradient(135deg,#0b63ce,#00a6a6);color:#fff;padding:11px 15px;border-radius:12px;cursor:pointer;font-weight:bold;box-shadow:0 4px 10px #0b63ce33;transition:.2s}
-button:hover{transform:translateY(-2px)}
-button.lang{background:#ffd43b;color:#17233b}
-main{max-width:1150px;margin:auto;padding:20px}
-.page{display:none;animation:fade .35s ease}.page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.card{background:#fff;border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 8px 24px #0b3d9114;border:1px solid #e3edf9}
-.hero{text-align:center;background:linear-gradient(135deg,#ffffff,#eaf5ff)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.unit{border-radius:20px;padding:20px;background:linear-gradient(180deg,#ffffff,#f2f8ff);border:1px solid #dbe9fb;box-shadow:0 6px 16px #0001;transition:.2s}
-.unit:hover{transform:translateY(-4px)}
-.icon{font-size:36px}.unit h3{color:#0b3d91}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
-.stat{background:#0b3d91;color:#fff;border-radius:16px;padding:16px;text-align:center}.stat b{font-size:26px;display:block}
-table{width:100%;border-collapse:collapse;margin-top:12px}td{border:1px solid #dbe4f0;padding:10px}
-input{width:100%;padding:10px;border:1px solid #b9c7dd;border-radius:10px;font-size:16px}
-input[readonly]{background:#eef6ff;font-weight:bold;color:#0b3d91}
-.notice{background:#fff7e6;border:1px solid #f2c94c;padding:14px;border-radius:14px;line-height:1.8}
-.quiz{background:#eef6ff;border-radius:16px;padding:18px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#f6f8fc;color:#172033}
+  header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e6ebf2;padding:16px 20px}
+  .topbar{max-width:1180px;margin:auto}
+  .brand{font-size:30px;font-weight:900;color:#2f6fed}
+  .brand span{color:#ff7a1a}
+  .nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .nav button{border:0;background:#eef3ff;color:#24457c;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer}
+  .nav button.active{background:#2f6fed;color:#fff}
+  main{max-width:1180px;margin:auto;padding:24px}
+  .hero{background:linear-gradient(135deg,#2f6fed,#00a6a6);color:#fff;border-radius:26px;padding:30px;margin-bottom:22px;box-shadow:0 18px 40px rgba(47,111,237,.18)}
+  .hero h1{margin:0 0 10px;font-size:36px}
+  .hero p{margin:0;line-height:1.9;font-size:17px}
+  section{display:none}
+  section.active{display:block}
+  .section-title{margin:8px 0 16px;color:#24457c;font-size:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid #e6ebf2;border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(20,30,60,.05);margin-bottom:16px}
+  .card h3{margin:0 0 10px;color:#24457c;font-size:21px}
+  .card p,.card li{line-height:1.95;color:#4b5565}
+  .lesson .example{background:#f7faff;border:1px dashed #b9cdf5;border-radius:16px;padding:13px;margin-top:12px;line-height:1.9;color:#24457c}
+  .tag{display:inline-block;background:#fff3e8;color:#b65300;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:800;margin-bottom:10px}
+  label{display:block;font-weight:800;color:#24457c;margin:13px 0 6px}
+  input,select{width:100%;padding:12px;border:1px solid #d7deea;border-radius:13px;font-size:16px;background:#fff}
+  input[readonly]{background:#eef3ff;color:#24457c;font-weight:900}
+  .btn{background:#2f6fed;color:#fff;border:0;padding:12px 18px;border-radius:13px;font-weight:900;cursor:pointer;margin-top:15px}
+  .btn.orange{background:#ff7a1a}
+  .result{margin-top:14px;background:#f7faff;border-radius:15px;padding:14px;line-height:1.9;font-weight:800;color:#24457c}
+  .hidden{display:none}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;margin:12px 0}
+  th,td{border:1px solid #e6ebf2;padding:12px;text-align:right;line-height:1.85;vertical-align:top}
+  th{background:#eef3ff;color:#24457c}
+  code{direction:ltr;display:inline-block;background:#f1f5ff;border:1px solid #dbe7ff;border-radius:8px;padding:2px 7px;color:#1d4ed8;font-family:Consolas,monospace}
+  .quiz button{display:block;width:100%;text-align:right;margin:9px 0;padding:12px;border:1px solid #d7deea;background:#fff;border-radius:13px;cursor:pointer;font-size:16px}
+  .quiz button:hover{background:#eef3ff}
+  .good{color:#078647;font-weight:900}
+  .bad{color:#d93025;font-weight:900}
+  .muted{color:#6b7280}
+  @media(max-width:650px){
+    main{padding:14px}
+    .hero h1{font-size:27px}
+    .nav button{flex:1;padding:10px 8px}
+    .brand{font-size:26px}
+    th,td{font-size:14px;padding:9px}
+  }
 </style>
-<script>
-var lang='ar';
-function showPage(id){
-  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
-  var el=document.getElementById(id);
-  if(el){el.classList.add('active')}
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function toggleLang(){
-  lang = lang==='ar' ? 'en' : 'ar';
-  document.documentElement.lang=lang;
-  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
-  document.querySelectorAll('[data-ar]').forEach(function(el){
-    el.textContent = lang==='ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
-  });
-  renderUnits();
-}
-</script>
 </head>
 <body>
+
 <header>
-<div class="badge" data-ar="تعلم المحاسبة بطريقة ممتعة" data-en="Learn accounting in a fun way">تعلم المحاسبة بطريقة ممتعة</div>
-<h1>Countopia | كونتوبيا</h1>
-<p data-ar="منصة محاسبة تفاعلية لطلاب الثانوي التجاري، فيها شرح مبسط وتدريبات وحاسبات ذكية تساعدك تفهم وتطبق بسرعة." data-en="An interactive accounting platform for Commercial Secondary students, with simple lessons, practice questions, and smart calculators that help you learn and apply quickly.">منصة محاسبة تفاعلية لطلاب الثانوي التجاري، فيها شرح مبسط وتدريبات وحاسبات ذكية تساعدك تفهم وتطبق بسرعة.</p>
-<button class="lang" onclick="toggleLang()">English / عربي</button>
+  <div class="topbar">
+    <div class="brand">Count<span>opia</span></div>
+    <div class="nav">
+      <button class="active" onclick="showSection('home',this)">الرئيسية</button>
+      <button onclick="showSection('year1',this)">أولى تجاري</button>
+      <button onclick="showSection('year2',this)">تانية تجاري</button>
+      <button onclick="showSection('year3',this)">تالتة تجاري</button>
+      <button onclick="showSection('lab',this)">معمل الشيتات</button>
+      <button onclick="showSection('formulas',this)">المعادلات</button>
+      <button onclick="showSection('training',this)">التدريب</button>
+    </div>
+  </div>
 </header>
 
-<nav>
-<button onclick="showPage('home')" data-ar="الرئيسية" data-en="Home">الرئيسية</button>
-<button onclick="showPage('g1')" data-ar="أولى تجاري" data-en="Grade 1">أولى تجاري</button>
-<button onclick="showPage('g2')" data-ar="ثانية تجاري" data-en="Grade 2">ثانية تجاري</button>
-<button onclick="showPage('g3')" data-ar="ثالثة تجاري" data-en="Grade 3">ثالثة تجاري</button>
-<button onclick="showPage('lab')" data-ar="معمل الشيتات" data-en="Sheet Lab">معمل الشيتات</button>
-<button onclick="showPage('formulas')" data-ar="المعادلات" data-en="Formulas">المعادلات</button>
-<button onclick="showPage('practice')" data-ar="التدريب" data-en="Practice">التدريب</button>
-</nav>
-
 <main>
-<section id="home" class="page active">
-<div class="card hero">
-<h2 data-ar="ابدأ رحلتك في المحاسبة" data-en="Start your accounting journey">ابدأ رحلتك في المحاسبة</h2>
-<p data-ar="اختر الصف الدراسي، اقرأ الشرح، جرّب الحسابات بنفسك، واختبر مستواك في بنك التدريب." data-en="Choose your grade, read the lesson, try the calculations yourself, and test your level in the practice bank.">اختر الصف الدراسي، اقرأ الشرح، جرّب الحسابات بنفسك، واختبر مستواك في بنك التدريب.</p>
-<div class="stats">
-<div class="stat"><b>3</b><span data-ar="صفوف دراسية" data-en="Grades">صفوف دراسية</span></div>
-<div class="stat"><b>15</b><span data-ar="درسًا تفاعليًا" data-en="Interactive lessons">درسًا تفاعليًا</span></div>
-<div class="stat"><b>1</b><span data-ar="معمل حسابات" data-en="Calculator lab">معمل حسابات</span></div>
-</div>
-</div>
-<div class="grid">
-<div class="unit"><div class="icon">📘</div><h3 data-ar="الصف الأول التجاري" data-en="Grade 1">الصف الأول التجاري</h3><p data-ar="مبادئ المحاسبة، المستندات، اليومية، الأستاذ، ونتيجة الأعمال." data-en="Accounting principles, documents, journal, ledger, and business results.">مبادئ المحاسبة، المستندات، اليومية، الأستاذ، ونتيجة الأعمال.</p><button onclick="showPage('g1')" data-ar="افتح الصف الأول" data-en="Open Grade 1">افتح الصف الأول</button></div>
-<div class="unit"><div class="icon">📊</div><h3 data-ar="الصف الثاني التجاري" data-en="Grade 2">الصف الثاني التجاري</h3><p data-ar="التسويات، القوائم المالية، الرواتب، البنوك، والمحاسبة الحكومية." data-en="Adjustments, financial statements, payroll, banks, and government accounting.">التسويات، القوائم المالية، الرواتب، البنوك، والمحاسبة الحكومية.</p><button onclick="showPage('g2')" data-ar="افتح الصف الثاني" data-en="Open Grade 2">افتح الصف الثاني</button></div>
-<div class="unit"><div class="icon">🚀</div><h3 data-ar="الصف الثالث التجاري" data-en="Grade 3">الصف الثالث التجاري</h3><p data-ar="التكاليف، التسجيل الإلكتروني، الضرائب، الرواتب الإلكترونية، والأمن السيبراني." data-en="Costs, electronic recording, taxes, electronic payroll, and cybersecurity.">التكاليف، التسجيل الإلكتروني، الضرائب، الرواتب الإلكترونية، والأمن السيبراني.</p><button onclick="showPage('g3')" data-ar="افتح الصف الثالث" data-en="Open Grade 3">افتح الصف الثالث</button></div>
-</div>
-<div class="notice" data-ar="تنبيه: راجع محاور الدروس مع كتاب المدرسة وخطة المدرسة قبل اعتمادها كمنهج رسمي كامل." data-en="Note: Review lesson topics with your school book and school plan before using them as a complete official curriculum.">تنبيه: راجع محاور الدروس مع كتاب المدرسة وخطة المدرسة قبل اعتمادها كمنهج رسمي كامل.</div>
-</section>
+  <div class="hero">
+    <h1>منصة المحاسبة للمدارس التجارية</h1>
+    <p>دروس مبسطة ومفهومة، قيود يومية، قوائم مالية، شيتات حسابية، معادلات Excel كاملة، وتدريبات بتصحيح فوري.</p>
+  </div>
 
-<section id="g1" class="page"><div class="card"><h2 data-ar="الصف الأول | الدروس والتطبيق" data-en="Grade 1 | Lessons and practice">الصف الأول | الدروس والتطبيق</h2><div class="grid" id="units1"></div></div></section>
-<section id="g2" class="page"><div class="card"><h2 data-ar="الصف الثاني | الدروس والتطبيق" data-en="Grade 2 | Lessons and practice">الصف الثاني | الدروس والتطبيق</h2><div class="grid" id="units2"></div></div></section>
-<section id="g3" class="page"><div class="card"><h2 data-ar="الصف الثالث | الدروس والتطبيق" data-en="Grade 3 | Lessons and practice">الصف الثالث | الدروس والتطبيق</h2><div class="grid" id="units3"></div></div></section>
+  <section id="home" class="active">
+    <h2 class="section-title">ابدئي من هنا</h2>
+    <div class="grid">
+      <div class="card"><span class="tag">أولى تجاري</span><h3>الأساسيات</h3><p>قيود اليومية، الترحيل لدفتر الأستاذ، وميزان المراجعة بأمثلة بسيطة.</p></div>
+      <div class="card"><span class="tag">تانية تجاري</span><h3>القوائم والتكاليف</h3><p>قائمة الدخل، قائمة المركز المالي، والتكاليف بطريقة عملية.</p></div>
+      <div class="card"><span class="tag">تالتة تجاري</span><h3>الحسابات الختامية</h3><p>حساب المتاجرة، حساب الأرباح والخسائر، والميزانية العمومية.</p></div>
+      <div class="card"><span class="tag">المعادلات</span><h3>Excel والمحاسبة</h3><p>شرح IF وVLOOKUP وSUMIF وCOUNTIF وباقي المعادلات المهمة بأمثلة تطبيقية.</p></div>
+    </div>
+  </section>
 
-<section id="lab" class="page">
-<div class="card">
-<h2 data-ar="معمل الشيتات المحاسبية" data-en="Accounting Sheet Lab">معمل الشيتات المحاسبية</h2>
-<p data-ar="ادخل الأرقام فقط، وCountopia هيحسب النتائج تلقائيًا." data-en="Enter the numbers only, and Countopia will calculate the results automatically.">ادخل الأرقام فقط، وCountopia هيحسب النتائج تلقائيًا.</p>
-<table>
-<tr><td data-ar="المبيعات" data-en="Sales">المبيعات</td><td><input type="number" id="sales" value="0" oninput="calc()"></td></tr>
-<tr><td data-ar="مردودات المبيعات" data-en="Sales returns">مردودات المبيعات</td><td><input type="number" id="returns" value="0" oninput="calc()"></td></tr>
-<tr><td data-ar="صافي المبيعات" data-en="Net sales">صافي المبيعات</td><td><input readonly id="netSales"></td></tr>
-<tr><td data-ar="تكلفة البضاعة المباعة" data-en="Cost of goods sold">تكلفة البضاعة المباعة</td><td><input type="number" id="cogs" value="0" oninput="calc()"></td></tr>
-<tr><td data-ar="مجمل الربح" data-en="Gross profit">مجمل الربح</td><td><input readonly id="grossProfit"></td></tr>
-<tr><td data-ar="المصروفات" data-en="Expenses">المصروفات</td><td><input type="number" id="expenses" value="0" oninput="calc()"></td></tr>
-<tr><td data-ar="صافي الربح / الخسارة" data-en="Net profit / loss">صافي الربح / الخسارة</td><td><input readonly id="netProfit"></td></tr>
-</table>
-</div>
-</section>
+  <section id="year1">
+    <h2 class="section-title">أولى تجاري</h2>
+    <div class="grid">
+      <div class="card lesson">
+        <h3>قيود اليومية</h3>
+        <p>القيد اليومي يسجل العملية المالية وقت حدوثها. كل عملية لها طرف مدين وطرف دائن، ولازم مجموع المدين يساوي مجموع الدائن.</p>
+        <div class="example"><strong>مثال:</strong> شراء بضاعة نقدًا بمبلغ 5000 جنيه.<br>من ح/ المشتريات 5000<br>إلى ح/ الصندوق 5000</div>
+      </div>
+      <div class="card lesson">
+        <h3>الترحيل لدفتر الأستاذ</h3>
+        <p>بعد تسجيل القيد في دفتر اليومية، ننقل كل حساب إلى صفحته في دفتر الأستاذ لمعرفة رصيده النهائي.</p>
+        <div class="example">حساب الصندوق يقل عندما ندفع مبلغًا نقدًا، ويزيد عندما نستلم مبلغًا نقدًا.</div>
+      </div>
+      <div class="card lesson">
+        <h3>ميزان المراجعة</h3>
+        <p>ميزان المراجعة يجمع أرصدة الحسابات المدينة والدائنة للتأكد أن مجموع المدين يساوي مجموع الدائن.</p>
+        <div class="example">لو مجموع المدين 120000 ومجموع الدائن 120000، فالميزان متوازن.</div>
+      </div>
+    </div>
+  </section>
 
-<section id="formulas" class="page">
-<div class="card">
-<h2 data-ar="مكتبة المعادلات" data-en="Formula Library">مكتبة المعادلات</h2>
-<p data-ar="صافي المبيعات = المبيعات ناقص مردودات المبيعات" data-en="Net sales = Sales minus sales returns">صافي المبيعات = المبيعات ناقص مردودات المبيعات</p>
-<p data-ar="مجمل الربح = صافي المبيعات ناقص تكلفة البضاعة المباعة" data-en="Gross profit = Net sales minus cost of goods sold">مجمل الربح = صافي المبيعات ناقص تكلفة البضاعة المباعة</p>
-<p data-ar="صافي الربح = مجمل الربح ناقص المصروفات" data-en="Net profit = Gross profit minus expenses">صافي الربح = مجمل الربح ناقص المصروفات</p>
-</div>
-</section>
+  <section id="year2">
+    <h2 class="section-title">تانية تجاري</h2>
+    <div class="grid">
+      <div class="card lesson">
+        <h3>قائمة الدخل</h3>
+        <p>قائمة الدخل توضح نتيجة أعمال المنشأة خلال فترة معينة: هل حققت ربحًا أم خسارة؟</p>
+        <div class="example">صافي المبيعات = المبيعات - مردودات المبيعات<br>مجمل الربح = صافي المبيعات - تكلفة البضاعة المباعة<br>صافي الربح = مجمل الربح - المصروفات</div>
+      </div>
+      <div class="card lesson">
+        <h3>قائمة المركز المالي</h3>
+        <p>قائمة المركز المالي توضح ما تمتلكه المنشأة وما عليها في تاريخ معين.</p>
+        <div class="example">الأصول = الالتزامات + حقوق الملكية<br>لو الأصول 200000 والالتزامات 70000، فحقوق الملكية = 130000.</div>
+      </div>
+      <div class="card lesson">
+        <h3>التكاليف</h3>
+        <p>التكلفة الكلية تشمل المواد المباشرة والأجور المباشرة والمصروفات الصناعية غير المباشرة.</p>
+        <div class="example">تكلفة الوحدة = التكلفة الكلية ÷ عدد الوحدات المنتجة</div>
+      </div>
+    </div>
+  </section>
 
-<section id="practice" class="page">
-<div class="card">
-<h2 data-ar="بنك التدريب" data-en="Practice Bank">بنك التدريب</h2>
-<div class="quiz">
-<p data-ar="إذا كانت المبيعات 10000، والمردودات 500، وتكلفة البضاعة 6000، والمصروفات 1000، فما صافي الربح؟" data-en="If sales are 10000, returns are 500, cost of goods sold is 6000, and expenses are 1000, what is net profit?">إذا كانت المبيعات 10000، والمردودات 500، وتكلفة البضاعة 6000، والمصروفات 1000، فما صافي الربح؟</p>
-<button onclick="alert(lang==='ar' ? 'صافي الربح = 2500' : 'Net profit = 2500')" data-ar="إظهار الإجابة" data-en="Show answer">إظهار الإجابة</button>
-</div>
-</div>
-</section>
-</main>
+  <section id="year3">
+    <h2 class="section-title">تالتة تجاري</h2>
+    <div class="grid">
+      <div class="card lesson">
+        <h3>الحسابات الختامية</h3>
+        <p>الحسابات الختامية تُعد في نهاية الفترة المالية لمعرفة نتيجة الأعمال والمركز المالي للمنشأة.</p>
+        <div class="example">تشمل حساب المتاجرة، حساب الأرباح والخسائر، والميزانية العمومية.</div>
+      </div>
+      <div class="card lesson">
+        <h3>حساب المتاجرة</h3>
+        <p>حساب المتاجرة يُستخدم لمعرفة مجمل الربح أو مجمل الخسارة من نشاط البيع والشراء.</p>
+        <div class="example">مجمل الربح = صافي المبيعات - تكلفة البضاعة المباعة</div>
+      </div>
+      <div class="card lesson">
+        <h3>حساب الأرباح والخسائر</h3>
+        <p>حساب الأرباح والخسائر يُستخدم لمعرفة صافي الربح أو صافي الخسارة بعد خصم المصروفات وإضافة الإيرادات الأخرى.</p>
+        <div class="example">صافي الربح = مجمل الربح + الإيرادات الأخرى - المصروفات</div>
+      </div>
+    </div>
+  </section>
 
-<script>
-var lessons={
-units1:[
-["📘","مبادئ المحاسبة","Accounting principles","تعريف المحاسبة وأهدافها والمبادئ الأساسية.","Definition of accounting, its goals, and basic principles."],
-["🧾","المستندات","Documents","أنواع المستندات ودورة المستند المحاسبي.","Types of documents and the accounting document cycle."],
-["✍️","دفتر اليومية","Journal","تسجيل العمليات المالية في قيود يومية.","Recording financial transactions in journal entries."],
-["📒","دفتر الأستاذ","Ledger","ترحيل القيود وترصيد الحسابات.","Posting entries and balancing accounts."],
-["📈","نتيجة الأعمال","Business results","قائمة الدخل وقائمة المركز المالي.","Income statement and balance sheet."]
-],
-units2:[
-["🧮","التسويات الجردية","Adjustments","المصروفات والإيرادات المستحقة والمقدمة.","Accrued and prepaid expenses and revenues."],
-["📊","القوائم المالية","Financial statements","إعداد قائمة الدخل والمركز المالي.","Preparing income statement and balance sheet."],
-["💵","الرواتب","Payroll","حساب إجمالي الأجر والاستقطاعات وصافي الأجر.","Calculating gross pay, deductions, and net pay."],
-["🏦","البنوك","Banks","تسوية حساب البنك ومطابقة الرصيد.","Bank reconciliation and balance matching."],
-["🏛️","المحاسبة الحكومية","Government accounting","أساسيات المحاسبة في الجهات الحكومية.","Basics of accounting in government entities."]
-],
-units3:[
-["🏭","محاسبة التكاليف","Cost accounting","عناصر التكلفة وحساب تكلفة الوحدة.","Cost elements and unit cost calculation."],
-["💻","التسجيل الإلكتروني","Electronic recording","تسجيل العمليات باستخدام الأنظمة الإلكترونية.","Recording transactions using electronic systems."],
-["🧾","الضرائب","Taxes","مفاهيم ضريبية تعليمية مبسطة.","Simple educational tax concepts."],
-["💳","الرواتب الإلكترونية","Electronic payroll","إعداد كشوف الرواتب إلكترونيًا.","Preparing payroll sheets electronically."],
-["🔐","الأمن السيبراني","Cybersecurity","حماية البيانات المالية من المخاطر الرقمية.","Protecting financial data from digital risks."]
-]
-};
-function renderUnits(){
-  Object.keys(lessons).forEach(function(id){
-    var box=document.getElementById(id);
-    box.innerHTML='';
-    lessons[id].forEach(function(u){
-      var title=lang==='ar'?u[1]:u[2];
-      var desc=lang==='ar'?u[3]:u[4];
-      var btn=lang==='ar'?'تطبيق عملي':'Practice now';
-      box.innerHTML+='<div class="unit"><div class="icon">'+u[0]+'</div><h3>'+title+'</h3><p>'+desc+'</p><button onclick="showPage(\'lab\')">'+btn+'</button></div>';
-    });
-  });
-}
-function n(id){return parseFloat(document.getElementById(id).value)||0}
-function calc(){
-  var net=n('sales')-n('returns');
-  var gross=net-n('cogs');
-  document.getElementById('netSales').value=net;
-  document.getElementById('grossProfit').value=gross;
-  document.getElementById('netProfit').value=gross-n('expenses');
-}
-renderUnits();
-calc();
-</script>
-</body>
-</html>
+  <section id="lab">
+    <h2 class="section-title">معمل الشيتات</h2>
+    <div class="card">
+      <h3>اختاري نوع الشيت</h3>
+      <p class="muted">كل شيت له حقول ومعادلات مختلفة، وخانات النتائج مقفولة حتى لا تتغير المعادلات بالخطأ.</p>
+      <label>نوع الشيت</label>
+      <select id="sheetType" onchange="changeSheet()">
+        <option value="journal">قيود اليومية</option>
+        <option value="trial">ميزان المراجعة</option>
+        <option value="income">قائمة الدخل</option>
+        <option value="balance">قائمة المركز المالي</option>
+        <option value="cost">التكاليف</option>
+      </select>
+
+      <div id="sheet-journal" class="sheet-box">
+        <label>الحساب المدين</label>
+        <input id="jDebitName" placeholder="مثال: المشتريات">
+        <label>المبلغ المدين</label>
+        <input id="jDebitAmount" type="number" placeholder="اكتبي المبلغ">
+        <label>الحساب الدائن</label>
+        <input id="jCreditName" placeholder="مثال: الصندوق">
+        <label>المبلغ الدائن</label>
+        <input id="jCreditAmount" type="number" placeholder="اكتبي المبلغ">
+        <button class="btn" onclick="calcJournal()">مراجعة القيد</button>
+        <div id="journalResult" class="result"></div>
+      </div>
+
+      <div id="sheet-trial" class="sheet-box hidden">
+        <label>مجموع الأرصدة المدينة</label>
+        <input id="trialDebit" type="number" placeholder="اكتبي المجموع">
+        <label>مجموع الأرصدة الدائنة</label>
+        <input id="trialCredit" type="number" placeholder="اكتبي المجموع">
+        <label>الفرق</label>
+        <input id="trialDiff" readonly>
+        <button class="btn" onclick="calcTrial()">مراجعة الميزان</button>
+        <div id="trialResult" class="result"></div>
+      </div>
+
+      <div id="sheet-income" class="sheet-box hidden">
+        <label>المبيعات</label>
+        <input id="sales" type="number" placeholder="اكتبي المبيعات">
+        <label>مردودات المبيعات</label>
+        <input id="returns" type="number" placeholder="اكتبي المردودات">
+        <label>تكلفة البضاعة المباعة</label>
+        <input id="cogs" type="number" placeholder="اكتبي التكلفة">
+        <label>المصروفات</label>
+        <input id="expenses" type="number" placeholder="اكتبي المصروفات">
+        <label>صافي المبيعات</label>
+        <input id="netSales" readonly>
+        <label>مجمل الربح</label>
+        <input id="grossProfit" readonly>
+        <label>صافي الربح / الخسارة</label>
+        <input id="netProfit" readonly>
+        <button class="btn" onclick="calcIncome()">حساب قائمة الدخل</button>
+      </div>
+
+      <div id="sheet-balance" class="sheet-box hidden">
+        <label>إجمالي الأصول</label>
+        <input id="assetsTotal" type="number" placeholder="اكتبي الأصول">
+        <label>إجمالي الالتزامات</label>
+        <input id="liabilitiesTotal" type="number" placeholder="اكتبي الالتزامات">
+        <label>حقوق الملكية</label>
+        <input id="equityTotal" type="number" placeholder="اكتبي حقوق الملكية">
+        <label>الفرق</label>
+        <input id="balanceDiff" readonly>
+        <button class="btn" onclick="calcBalance()">مراجعة المركز المالي</button>
+        <div id="balanceResult" class="result"></div>
+      </div>
+
+      <div id="sheet-cost" class="sheet-box hidden">
+        <label>المواد المباشرة</label>
+        <input id="costMaterials" type="number" placeholder="اكتبي المواد">
+        <label>الأجور المباشرة</label>
+        <input id="costLabor" type="number" placeholder="اكتبي الأجور">
+        <label>المصروفات الصناعية غير المباشرة</label>
+        <input id="costOverhead" type="number" placeholder="اكتبي المصروفات">
+        <label>عدد الوحدات المنتجة</label>
+        <input id="costUnits" type="number" placeholder="اكتبي عدد الوحدات">
+        <label>التكلفة الكلية</label>
+        <input id="totalCost" readonly>
+        <label>تكلفة الوحدة</label>
+        <input id="unitCost" readonly>
+        <button class="btn orange" onclick="calcCost()">حساب التكاليف</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="formulas">
+    <h2 class="section-title">المعادلات</h2>
+
+    <div class="card">
+      <h3>أولًا: معادلات المحاسبة</h3>
+      <table>
+        <tr><th>المعادلة</th><th>طريقة الحساب</th><th>مثال</th></tr>
+        <tr><td>صافي المبيعات</td><td>المبيعات - مردودات المبيعات</td><td>100000 - 5000 = 95000</td></tr>
+        <tr><td>مجمل الربح</td><td>صافي المبيعات - تكلفة البضاعة المباعة</td><td>95000 - 60000 = 35000</td></tr>
+        <tr><td>صافي الربح</td><td>مجمل الربح - المصروفات</td><td>35000 - 12000 = 23000</td></tr>
+        <tr><td>قائمة المركز المالي</td><td>الأصول = الالتزامات + حقوق الملكية</td><td>200000 = 70000 + 130000</td></tr>
+        <tr><td>حقوق الملكية</td><td>الأصول - الالتزامات</td><td>200000 - 70000 = 130000</td></tr>
+        <tr><td>التكلفة الكلية</td><td>المواد المباشرة + الأجور المباشرة + المصروفات الصناعية</td><td>20000 + 15000 + 5000 = 40000</td></tr>
+        <tr><td>تكلفة الوحدة</td><td>التكلفة الكلية ÷ عدد الوحدات</td><td>40000 ÷ 1000 = 40</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>ثانيًا: معادلات Excel الأساسية</h3>
+      <table>
+        <tr><th>الدالة</th><th>الاستخدام</th><th>مثال</th></tr>
+        <tr><td><code>SUM</code></td><td>جمع مجموعة أرقام</td><td><code>=SUM(A1:A5)</code></td></tr>
+        <tr><td><code>AVERAGE</code></td><td>حساب المتوسط</td><td><code>=AVERAGE(A1:A5)</code></td></tr>
+        <tr><td><code>MAX</code></td><td>أكبر قيمة</td><td><code>=MAX(A1:A5)</code></td></tr>
+        <tr><td><code>MIN</code></td><td>أصغر قيمة</td><td><code>=MIN(A1:A5)</code></td></tr>
+        <tr><td><code>COUNT</code></td><td>عد الخلايا التي تحتوي أرقامًا</td><td><code>=COUNT(A1:A10)</code></td></tr>
+        <tr><td><code>COUNTA</code></td><td>عد الخلايا غير الفارغة</td><td><code>=COUNTA(A1:A10)</code></td></tr>
+        <tr><td><code>ROUND</code></td><td>تقريب الرقم</td><td><code>=ROUND(A1,2)</code></td></tr>
+        <tr><td><code>ROUNDUP</code></td><td>التقريب لأعلى</td><td><code>=ROUNDUP(A1,0)</code></td></tr>
+        <tr><td><code>ROUNDDOWN</code></td><td>التقريب لأسفل</td><td><code>=ROUNDDOWN(A1,0)</code></td></tr>
+        <tr><td><code>ABS</code></td><td>القيمة المطلقة بدون إشارة سالبة</td><td><code>=ABS(A1)</code></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>ثالثًا: المعادلات الشرطية</h3>
+      <table>
+        <tr><th>الدالة</th><th>الاستخدام</th><th>مثال</th></tr>
+        <tr><td><code>IF</code></td><td>تنفيذ نتيجة حسب شرط معين</td><td><code>=IF(A1&gt;=50,"ناجح","راسب")</code></td></tr>
+        <tr><td><code>IFS</code></td><td>اختبار أكثر من شرط</td><td><code>=IFS(A1&gt;=90,"ممتاز",A1&gt;=75,"جيد جدًا",A1&gt;=50,"مقبول",TRUE,"راسب")</code></td></tr>
+        <tr><td><code>AND</code></td><td>تتحقق إذا كانت كل الشروط صحيحة</td><td><code>=AND(A1&gt;=50,B1&gt;=50)</code></td></tr>
+        <tr><td><code>OR</code></td><td>تتحقق إذا كان شرط واحد على الأقل صحيحًا</td><td><code>=OR(A1&gt;=50,B1&gt;=50)</code></td></tr>
+        <tr><td><code>NOT</code></td><td>عكس نتيجة الشرط</td><td><code>=NOT(A1&gt;=50)</code></td></tr>
+        <tr><td><code>IFERROR</code></td><td>إظهار قيمة بديلة عند حدوث خطأ</td><td><code>=IFERROR(A1/B1,0)</code></td></tr>
+        <tr><td><code>COUNTIF</code></td><td>عد الخلايا التي تحقق شرطًا</td><td><code>=COUNTIF(A1:A10,"&gt;=50")</code></td></tr>
+        <tr><td><code>SUMIF</code></td><td>جمع القيم التي تحقق شرطًا</td><td><code>=SUMIF(A1:A10,"مبيعات",B1:B10)</code></td></tr>
+        <tr><td><code>AVERAGEIF</code></td><td>متوسط القيم التي تحقق شرطًا</td><td><code>=AVERAGEIF(A1:A10,"&gt;=50")</code></td></tr>
+        <tr><td><code>COUNTIFS</code></td><td>العد بأكثر من شرط</td><td><code>=COUNTIFS(A1:A10,"مبيعات",B1:B10,"&gt;1000")</code></td></tr>
+        <tr><td><code>SUMIFS</code></td><td>الجمع بأكثر من شرط</td><td><code>=SUMIFS(C1:C10,A1:A10,"مبيعات",B1:B10,"&gt;1000")</code></td></tr>
+      </table>
+
+      <label>جرّبي IF: اكتبي الدرجة</label>
+      <input id="ifScore" type="number" placeholder="مثال: 85">
+      <button class="btn" onclick="calcGrade()">احسبي التقدير</button>
+      <div id="gradeResult" class="result"></div>
+    </div>
+
+    <div class="card">
+      <h3>رابعًا: معادلات البحث</h3>
+      <table>
+        <tr><th>الدالة</th><th>الاستخدام</th><th>مثال</th></tr>
+        <tr><td><code>VLOOKUP</code></td><td>البحث العمودي عن قيمة داخل جدول وإرجاع قيمة من عمود آخر</td><td><code>=VLOOKUP(A1,Products!A:C,2,FALSE)</code></td></tr>
+        <tr><td><code>HLOOKUP</code></td><td>البحث الأفقي عن قيمة داخل صف وإرجاع قيمة من صف آخر</td><td><code>=HLOOKUP(A1,A1:E3,2,FALSE)</code></td></tr>
+        <tr><td><code>MATCH</code></td><td>معرفة موضع قيمة داخل نطاق</td><td><code>=MATCH(A1,B1:B10,0)</code></td></tr>
+        <tr><td><code>INDEX</code></td><td>إرجاع قيمة من موضع محدد داخل نطاق</td><td><code>=INDEX(B1:B10,3)</code></td></tr>
+        <tr><td><code>INDEX + MATCH</code></td><td>بحث مرن وأدق من VLOOKUP في كثير من الحالات</td><td><code>=INDEX(B1:B10,MATCH(A1,A1:A10,0))</code></td></tr>
+        <tr><td><code>XLOOKUP</code></td><td>بحث حديث ومرن في الإصدارات الحديثة من Excel</td><td><code>=XLOOKUP(A1,A1:A10,B1:B10,"غير موجود")</code></td></tr>
+      </table>
+
+      <p><strong>شرح VLOOKUP:</strong> تبحث عن كود أو قيمة في أول عمود من الجدول، ثم ترجع قيمة من عمود آخر في نفس الصف. كلمة <code>FALSE</code> تعني البحث عن تطابق تام.</p>
+
+      <table>
+        <tr><th>الكود</th><th>اسم المنتج</th><th>السعر</th></tr>
+        <tr><td>101</td><td>دفتر</td><td>25</td></tr>
+        <tr><td>102</td><td>قلم</td><td>10</td></tr>
+        <tr><td>103</td><td>آلة حاسبة</td><td>350</td></tr>
+        <tr><td>104</td><td>ملف</td><td>40</td></tr>
+      </table>
+
+      <label>جرّبي VLOOKUP: اكتبي كود المنتج</label>
+      <input id="lookupCode" type="number" placeholder="مثال: 103">
+      <button class="btn orange" onclick="lookupProduct()">ابحثي عن المنتج</button>
+      <div id="lookupResult" class="result"></div>
+    </div>
+
+    <div class="card">
+      <h3>خامسًا: تطبيق SUMIF وCOUNTIF</h3>
+      <table>
+        <tr><th>النوع</th><th>المبلغ</th></tr>
+        <tr><td>مبيعات</td><td>5000</td></tr>
+        <tr><td>مصروفات</td><td>1200</td></tr>
+        <tr><td>مبيعات</td><td>3000</td></tr>
+        <tr><td>مشتريات</td><td>4500</td></tr>
+        <tr><td>مبيعات</td><td>2000</td></tr>
+        <tr><td>مصروفات</td><td>800</td></tr>
+      </table>
+
+      <label>اختاري النوع</label>
+      <select id="sumifType">
+        <option value="مبيعات">مبيعات</option>
+        <option value="مصروفات">مصروفات</option>
+        <option value="مشتريات">مشتريات</option>
+      </select>
+      <button class="btn" onclick="calcSumIfDemo()">احسبي المجموع والعدد</button>
+      <div id="sumifResult" class="result"></div>
+    </div>
+
+    <div class="card">
+      <h3>سادسًا: معادلات النصوص والتواريخ</h3>
+      <table>
+        <tr><th>الدالة</th><th>الاستخدام</th><th>مثال</th></tr>
+        <tr><td><code>LEFT</code></td><td>أخذ حروف من بداية النص</td><td><code>=LEFT(A1,3)</code></td></tr>
+        <tr><td><code>RIGHT</code></td><td>أخذ حروف من نهاية النص</td><td><code>=RIGHT(A1,3)</code></td></tr>
+        <tr><td><code>MID</code></td><td>أخذ جزء من منتصف النص</td><td><code>=MID(A1,2,4)</code></td></tr>
+        <tr><td><code>LEN</code></td><td>عدد حروف النص</td><td><code>=LEN(A1)</code></td></tr>
+        <tr><td><code>CONCAT</code></td><td>دمج أكثر من نص</td><td><code>=CONCAT(A1," ",B1)</code></td></tr>
+        <tr><td><code>TEXTJOIN</code></td><td>دمج نصوص مع فاصل</td><td><code>=TEXTJOIN("-",TRUE,A1:C1)</code></td></tr>
+        <tr><td><code>TODAY</code></td><td>تاريخ اليوم</td><td><code>=TODAY()</code></td></tr>
+        <tr><td><code>NOW</code></td><td>التاريخ والوقت الحالي</td><td><code>=NOW()</code></td></tr>
+        <tr><td><code>DATE</code></td><td>إنشاء تاريخ من سنة وشهر ويوم</td><td><code>=DATE(2026,12,6)</code></td></tr>
+        <tr><td><code>YEAR</code></td><td>استخراج السنة من تاريخ</td><td><code>=YEAR(A1)</code></td></tr>
+        <tr><td><code>MONTH</code></td><td>استخراج الشهر من تاريخ</td><td><code>=MONTH(A1)</code></td></tr>
+        <tr><
